@@ -109,7 +109,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 <body>
 <nav><div class="wrap">
   <a class="me" href="#top">Damián Mur Sánchez</a>
-  <div class="links"><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap">
@@ -117,7 +117,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
     <div>
       <h1>Damián Mur Sánchez</h1>
       <p class="role">Physicist, MSc EPFL · plasma diagnostics &amp; fusion</p>
-      <p class="lead">I trained in physics at EPFL and did my master's work at the Swiss Plasma Center, where I built a first prototype of a CO<sub>2</sub> infrared interferometer for the TCV tokamak. I want to become an experimental physicist in fusion research, working where hardware, measurement and theory meet.</p>
+      <p class="lead">Physicist trained at EPFL. For my master's thesis at the Swiss Plasma Center, I built the first prototype of a CO<sub>2</sub> infrared interferometer for the TCV tokamak, and I am now looking for a PhD in experimental fusion research.</p>
       <div class="btns">
         <a class="btn main" href="#research">See my research</a>
         <a class="btn" href="#contact">Get in touch</a>
@@ -135,25 +135,39 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </div>
 </div></header>
 
-<section class="band alt" id="research"><div class="wrap">
+<section class="band alt" id="about"><div class="wrap head">
+  <div>
+    <h2>About</h2>
+    <p class="intro">From a twelve-year-old's promise to experimental fusion research.</p>
+  </div>
+  <div class="abstract">
+    <p>Many physicists say they always wanted to become one. I can't. At around twelve, I told myself that although I had a flair for math and physics, I would never dedicate my life to them. My idea of "math and physics" back then had little to do with what physics really is: rigorous, comprehensive and deeply inspiring work. Today I want to become an experimental physicist working on fusion.</p>
+    <p>I like projects where theory and experiment meet. My master's work went from data assimilation with transport models to building and operating a laser diagnostic on a tokamak, and working alongside experimental physicists at the Swiss Plasma Center showed me the kind of physicist I want to become: determined, precise, intuitive and rigorous.</p>
+    <p><b>Looking ahead:</b> laser- and microwave-based diagnostics and the physics they reveal, from turbulence and transport to energetic-particle modes, with burning-plasma devices such as SPARC on the horizon.</p>
+  </div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
   <div class="head">
     <div>
       <h2>Research</h2>
-      <p class="intro">Master's thesis and earlier projects, all at the Swiss Plasma Center, EPFL.</p>
+      <p class="intro">My work at the Swiss Plasma Center, from modelling to hardware, kept meeting one topic: negative triangularity. The transport analysis found a much lower anomalous transport coefficient in negative-triangularity plasmas, a dependence missing from the reduced model, and the interferometer saw broadband turbulence drop roughly tenfold within a discharge after the switch to negative triangularity, in line with earlier TCV measurements.</p>
     </div>
     <article class="thesis">
       <h3>Infrared interferometry for density and fluctuation measurements on the TCV tokamak</h3>
       <p class="meta">MSc thesis · Feb–Jun 2025 · Supervisor Prof. Stefano Coda, co-supervisor Vincent Masson</p>
       <div class="abstract">
-        <p>This work aims to plan and implement the first steps of the development of a CO<sub>2</sub> interferometer density diagnostic, set to work alongside the pre-existing Tangential Phase Contrast Imaging (TPCI) diagnostic of the TCV tokamak. Both interferometers measure line-integrated electron density fluctuations and the combination of both diagnostics would potentially allow a calibration of the TPCI as well as measurements of density fluctuations in various frequency and wave-number ranges, extending from magnetohydrodynamic time-scales to electron-temperature gradient turbulence time-scales.</p>
-        <p>Here, as a first demonstration we have successfully developed a first prototype of the CO<sub>2</sub> interferometer, using a homodyne configuration. Its optical design has been optimized with respect to third order Seidel aberrations and has been integrated onto the TPCI’s optical table. The mechanical vibrations of TCV at 20&nbsp;Hz have been observed on the interferometer’s signal and have been turned into an asset in order to extract information on the fluctuating component of the line-integrated phase. This has led to the realisation of promising measurements, clearly revealing, for different TCV discharges, toroidal Alfvén eigenmodes (TAEs) and other coherent MHD modes, in addition to the spectral features of broadband turbulence.</p>
-        <p>This report supports the feasibility of adding a CO<sub>2</sub> interferometer diagnostic to the TPCI, although its homodyne configuration is limited by ambiguity in phase-determination and mechanical vibrations. To enable accurate and unambiguous measurements of the line-integrated electron density, future developments should focus on transitioning to a heterodyne detection scheme, which will improve phase resolution and robustness against vibrational noise.</p>
+        <p>Turbulence and MHD instabilities limit the performance of tokamaks, so accurate measurements of fluctuating plasma parameters such as the density are essential. On TCV, the Tangential Phase Contrast Imaging (TPCI) diagnostic measures localised density fluctuations with high sensitivity, but it cannot access low wave-numbers or the bulk density, and its absolute calibration is limited.</p>
+        <p>This thesis studies the feasibility of a two-beam Mach–Zehnder interferometer that shares the TPCI's 10.6&nbsp;µm CO<sub>2</sub> laser and works alongside it. Combined with TPCI, it could provide the line-integrated density as a cross-check of TCV's far-infrared interferometer, help calibrate TPCI, and give access to low-k fluctuations such as drift waves or Alfvén eigenmodes.</p>
+        <p>A first prototype, in a homodyne configuration, was designed with third-order aberrations in mind and integrated onto the TPCI optical table. Tests with a single-element detector characterised both optical arms, confirmed interference, and showed that TCV's 20&nbsp;Hz mechanical vibrations appear multiplied about fifty-fold in the measured phase; these vibrations turned out to be key to operating the homodyne setup. The project went beyond the feasibility stage, up to the acquisition and analysis of data from the interferometer's first TCV discharges.</p>
+        <p>These first spectra are promising. They show broadband turbulence, which within a single discharge appears about ten times weaker after switching to negative triangularity, in line with earlier TCV measurements, and coherent modes that resemble toroidal Alfvén eigenmodes in NBI-heated discharges, along with other coherent MHD activity. Without spatial resolution, the wave-number and location of these modes could not be determined, and amplitude comparisons between separate discharges remain uncertain.</p>
+        <p>The homodyne prototype cannot yet measure the absolute density, because of phase ambiguity and its sensitivity to vibrations. The next step is a heterodyne configuration, which will improve phase resolution and robustness to vibrations, together with new acquisition and analysis procedures. I proposed naming the future diagnostic CIDD, the CO<sub>2</sub> Interferometer Density Diagnostic.</p>
       </div>
       <ul class="kw"><li>TCV</li><li>Plasma diagnostics</li><li>CO₂ interferometry</li><li>Mach–Zehnder</li><li>Turbulence</li><li>Alfvén eigenmodes</li></ul>
       <div class="results">
         <div><b>~1 mrad</b><span>minimum detectable phase</span></div>
-        <div><b>~10×</b><span>lower turbulence in negative triangularity</span></div>
-        <div><b>100–140 kHz</b><span>coherent modes in NBI H-modes</span></div>
+        <div><b>~10×</b><span>weaker turbulence within a shot after switching to negative triangularity</span></div>
+        <div><b>100–140 kHz</b><span>coherent modes resembling TAEs in NBI-heated shots</span></div>
       </div>
     </article>
   </div>
@@ -174,13 +188,13 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
     <div class="card">
       <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spec" x1="0" x2="1"><stop offset="0" stop-color="#6a1b9a"/><stop offset=".3" stop-color="#1e5bd8"/><stop offset=".5" stop-color="#1aa260"/><stop offset=".7" stop-color="#f2c200"/><stop offset="1" stop-color="#e6261f"/></linearGradient></defs><rect x="0" y="22" width="300" height="40" fill="url(#spec)" opacity=".25"/><g fill="var(--ink)"><rect x="52" y="22" width="3" height="40"/><rect x="118" y="22" width="2" height="40"/><rect x="171" y="22" width="4" height="40"/><rect x="226" y="22" width="2" height="40"/><rect x="262" y="22" width="3" height="40"/></g></svg>
       <span class="when">Summer in the Labs · Jul–Aug 2023</span>
-      <h3>Zero-order spectrometer for the HELIOS cold-plasma reactor</h3>
-      <p>Two-month selective summer internship at the SPC: built a spectrometer for HELIOS, a large cold-plasma reactor used for outreach.</p>
+      <h3>A spectrometer for the HELIOS cold-plasma device</h3>
+      <p>Selective two-month summer internship at the SPC: installed a spectrometer from scratch on HELIOS, a large cold-plasma device used for public outreach, and developed a numerical analysis of the measured spectra to identify the gases in the plasma.</p>
     </div>
   </div>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap head">
+<section class="band alt" id="experience"><div class="wrap head">
   <div>
     <h2>Experience</h2>
     <p class="intro">Research internships, teaching, and a long run as a sailing instructor.</p>
@@ -194,7 +208,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </ul>
 </div></section>
 
-<section class="band alt"><div class="wrap head">
+<section class="band"><div class="wrap head">
   <div>
     <h2>Associations</h2>
     <p class="intro">Volunteering and student life.</p>
@@ -206,7 +220,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </ul>
 </div></section>
 
-<section class="band" id="education"><div class="wrap head">
+<section class="band alt" id="education"><div class="wrap head">
   <div>
     <h2>Education</h2>
     <p class="intro">Both degrees at EPFL, Lausanne.</p>
@@ -217,7 +231,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </ul>
 </div></section>
 
-<section class="band alt" id="skills"><div class="wrap">
+<section class="band" id="skills"><div class="wrap">
   <h2 style="margin-bottom:clamp(22px,3vw,36px)">Skills</h2>
   <div class="cols">
     <div>
@@ -229,8 +243,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
     <div>
       <blockquote>“Caminante, no hay camino, se hace camino al andar.”</blockquote>
       <p class="cite">Antonio Machado</p>
-      <p>A motivated physicist who wants to deepen both practical and theoretical knowledge, in physics and beyond.</p>
-      <h3 style="margin-top:24px">Strengths</h3>
+            <h3 style="margin-top:24px">Strengths</h3>
       <ul class="tags"><li>Teamwork</li><li>Thinking outside the box</li><li>Hard-working</li><li>Quick learner</li><li>Organized</li><li>Leadership</li><li>Versatile</li></ul>
       <h3 style="margin-top:24px">Outside the lab</h3>
       <ul class="tags"><li>Rugby</li><li>Running</li><li>Sailing</li><li>Bass guitar</li><li>Cooking</li><li>Travel</li><li>History</li><li>Literature</li></ul>
