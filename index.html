@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damián Mur Sánchez</title>
+<meta name="description" content="Damián Mur Sánchez, physicist (MSc EPFL). Plasma diagnostics, fusion research, the TCV tokamak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal academic site: calm, exact, a little warm
+   IDEA a lab notebook page from the Swiss Plasma Center: beam paths, flux surfaces, fringes
+   PICTURE TCV-like D-shaped plasma cross-section crossed by an infrared interferometer beam, fringes drifting at the detector
+   COLOUR white ground, near-black ink, plasma rose as lead, vessel steel as support, laser red accent
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: name and intro left, picture right, then full-width bands; phone: name, picture, links, stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);
+--ink:light-dark(#14161a,#eceef2);
+--mute:light-dark(#545a64,#a3a9b4);
+--line:light-dark(#e3e5ea,#262a33);
+--panel:light-dark(#f6f6f8,#171a20);
+--rose:light-dark(#c2185b,#ff5c97);
+--rose-soft:light-dark(#fde7ef,#3a1424);
+--steel:light-dark(#3d4b5c,#8fa3b8);
+--laser:light-dark(#e6261f,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,42px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--rose);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:60px}
+nav .me{font-family:Archivo,sans-serif;font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto;font-size:17px}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
+nav .links a:hover{color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,80px);font-weight:800}
+.hero .role{font-size:clamp(18px,2vw,21px);color:var(--rose);font-weight:600;margin:14px 0 18px}
+.hero .lead{font-size:17px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:hover{border-color:var(--rose);color:var(--rose)}
+.btn.main:hover{color:#fff;filter:brightness(1.08)}
+.fig{position:relative;aspect-ratio:6/5;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px 28px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:Archivo,sans-serif;font-size:22px;font-weight:800;line-height:1.15}
+.facts span{color:var(--mute);font-size:14px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.head .intro{color:var(--mute);margin-top:12px;max-width:22em}
+.thesis{border-left:4px solid var(--rose);padding:4px 0 4px clamp(16px,2.5vw,28px)}
+.thesis h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:16px}
+.abstract{font-size:17px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.kw li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--rose-soft);color:var(--ink)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.results div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.results b{display:block;font-family:Archivo,sans-serif;font-size:21px;color:var(--rose);line-height:1.2}
+.results span{font-size:14px;color:var(--mute)}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card .when{font-size:14px;color:var(--steel);font-weight:600}
+.card p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.card svg{width:100%;height:84px;margin-bottom:8px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:4px}
+.tl .d{color:var(--steel);font-weight:600;font-size:14px;white-space:nowrap;padding-top:3px}
+.tl .org{color:var(--rose);font-weight:600;font-size:15px}
+.tl p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.cols h3{margin-bottom:14px;font-size:22px}
+.skills{display:grid;gap:10px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+blockquote{margin:0 0 14px;font-family:Archivo,sans-serif;font-size:21px;font-weight:500;line-height:1.35;color:var(--rose)}
+.cite{color:var(--mute);font-size:14px}
+.contact{background:var(--rose);color:#fff}
+.contact h2{color:#fff}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+.contact p{max-width:34em;margin-top:12px;opacity:.92}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.main{background:#fff;color:var(--rose)}
+.contact .addr{font-size:15px;margin-top:10px;opacity:.9}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.projects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero,.head,.cols{grid-template-columns:minmax(0,1fr)}.results{grid-template-columns:minmax(0,1fr)}.fig{max-width:560px}}
+@media(max-width:600px){.projects{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}nav .links{gap:0 14px}nav .links a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fringes{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top">Damián Mur Sánchez</a>
+  <div class="links"><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Damián Mur Sánchez</h1>
+      <p class="role">Physicist, MSc EPFL · plasma diagnostics &amp; fusion</p>
+      <p class="lead">I trained in physics at EPFL and did my master's work at the Swiss Plasma Center, where I built a first prototype of a CO<sub>2</sub> infrared interferometer for the TCV tokamak. I want to become an experimental physicist in fusion research, working where hardware, measurement and theory meet.</p>
+      <div class="btns">
+        <a class="btn main" href="#research">See my research</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="fig" aria-label="Drawing of a tokamak plasma cross-section crossed by an interferometer laser beam, with interference fringes at the detector">
+      <svg id="hero" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>MSc Physics</b><span>EPFL, 2023–2025</span></div>
+    <div><b>Swiss Plasma Center</b><span>Thesis on the TCV tokamak</span></div>
+    <div><b>5 languages</b><span>EN · FR · ES · IT · DE</span></div>
+    <div><b>Lausanne</b><span>Vaud, Switzerland</span></div>
+  </div>
+</div></header>
+
+<section class="band alt" id="research"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2>Research</h2>
+      <p class="intro">Master's thesis and earlier projects, all at the Swiss Plasma Center, EPFL.</p>
+    </div>
+    <article class="thesis">
+      <h3>Infrared interferometry for density and fluctuation measurements on the TCV tokamak</h3>
+      <p class="meta">MSc thesis · Feb–Jun 2025 · Supervisor Prof. Stefano Coda, co-supervisor Vincent Masson</p>
+      <div class="abstract">
+        <p>This work aims to plan and implement the first steps of the development of a CO<sub>2</sub> interferometer density diagnostic, set to work alongside the pre-existing Tangential Phase Contrast Imaging (TPCI) diagnostic of the TCV tokamak. Both interferometers measure line-integrated electron density fluctuations and the combination of both diagnostics would potentially allow a calibration of the TPCI as well as measurements of density fluctuations in various frequency and wave-number ranges, extending from magnetohydrodynamic time-scales to electron-temperature gradient turbulence time-scales.</p>
+        <p>Here, as a first demonstration we have successfully developed a first prototype of the CO<sub>2</sub> interferometer, using a homodyne configuration. Its optical design has been optimized with respect to third order Seidel aberrations and has been integrated onto the TPCI’s optical table. The mechanical vibrations of TCV at 20&nbsp;Hz have been observed on the interferometer’s signal and have been turned into an asset in order to extract information on the fluctuating component of the line-integrated phase. This has led to the realisation of promising measurements, clearly revealing, for different TCV discharges, toroidal Alfvén eigenmodes (TAEs) and other coherent MHD modes, in addition to the spectral features of broadband turbulence.</p>
+        <p>This report supports the feasibility of adding a CO<sub>2</sub> interferometer diagnostic to the TPCI, although its homodyne configuration is limited by ambiguity in phase-determination and mechanical vibrations. To enable accurate and unambiguous measurements of the line-integrated electron density, future developments should focus on transitioning to a heterodyne detection scheme, which will improve phase resolution and robustness against vibrational noise.</p>
+      </div>
+      <ul class="kw"><li>TCV</li><li>Plasma diagnostics</li><li>CO₂ interferometry</li><li>Mach–Zehnder</li><li>Turbulence</li><li>Alfvén eigenmodes</li></ul>
+      <div class="results">
+        <div><b>~1 mrad</b><span>minimum detectable phase</span></div>
+        <div><b>~10×</b><span>lower turbulence in negative triangularity</span></div>
+        <div><b>100–140 kHz</b><span>coherent modes in NBI H-modes</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="projects">
+    <div class="card">
+      <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C40 66 60 30 100 34 S170 60 210 40 S270 14 300 18" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="M0 70 C40 66 60 30 100 34 S170 60 210 40 S270 14 300 18" fill="none" stroke="var(--rose)" stroke-width="2.5"/><g fill="var(--steel)"><circle cx="30" cy="64" r="3.5"/><circle cx="75" cy="44" r="3.5"/><circle cx="125" cy="38" r="3.5"/><circle cx="170" cy="52" r="3.5"/><circle cx="220" cy="36" r="3.5"/><circle cx="268" cy="22" r="3.5"/></g></svg>
+      <span class="when">MA2 project · Jun 2024 · supervisors O. Sauter, C. Contré, R. Coosemans</span>
+      <h3>Applying the EKF to a TCV experimental database</h3>
+      <p>Ran the RAPTOR-based extended Kalman filter on a set of TCV discharges, estimating two parameters at once and using the filter's own variances and correlations to separate physical estimates from overfitting. The anomalous transport coefficient turned out to depend strongly on triangularity (about 3.9 in positive vs 0.6 in negative triangularity for a matched L-mode pair), a dependence the reduced model does not include. Drift in the EKF estimates can therefore flag where a reduced model breaks down.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--steel)" stroke-width="1.5"><line x1="0" y1="70" x2="300" y2="70"/></g><g fill="var(--rose)" opacity=".85"><rect x="14" y="40" width="22" height="30" rx="2"/><rect x="50" y="26" width="22" height="44" rx="2"/><rect x="86" y="48" width="22" height="22" rx="2"/><rect x="122" y="18" width="22" height="52" rx="2"/><rect x="158" y="34" width="22" height="36" rx="2"/><rect x="194" y="22" width="22" height="48" rx="2"/><rect x="230" y="44" width="22" height="26" rx="2"/><rect x="266" y="30" width="22" height="40" rx="2"/></g></svg>
+      <span class="when">MA1 project · Jan 2024</span>
+      <h3>Parameter estimation for reduced tokamak transport models with the extended Kalman filter</h3>
+      <p>Merged an EKF and smoother built on RAPTOR, the SPC's fast 1.5D transport code, with a post-shot analysis code so the filter could run on real TCV data. On shot #56653, using Thomson-scattering T<sub>e</sub>, it estimated the anomalous diffusivity factor that is normally set by hand: about 1.7 in L-mode and 0.28 in H-mode, with a T<sub>e</sub> error below ~9%. An independent parameter scan confirmed the L-mode value.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spec" x1="0" x2="1"><stop offset="0" stop-color="#6a1b9a"/><stop offset=".3" stop-color="#1e5bd8"/><stop offset=".5" stop-color="#1aa260"/><stop offset=".7" stop-color="#f2c200"/><stop offset="1" stop-color="#e6261f"/></linearGradient></defs><rect x="0" y="22" width="300" height="40" fill="url(#spec)" opacity=".25"/><g fill="var(--ink)"><rect x="52" y="22" width="3" height="40"/><rect x="118" y="22" width="2" height="40"/><rect x="171" y="22" width="4" height="40"/><rect x="226" y="22" width="2" height="40"/><rect x="262" y="22" width="3" height="40"/></g></svg>
+      <span class="when">Summer in the Labs · Jul–Aug 2023</span>
+      <h3>Zero-order spectrometer for the HELIOS cold-plasma reactor</h3>
+      <p>Two-month selective summer internship at the SPC: built a spectrometer for HELIOS, a large cold-plasma reactor used for outreach.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap head">
+  <div>
+    <h2>Experience</h2>
+    <p class="intro">Research internships, teaching, and a long run as a sailing instructor.</p>
+  </div>
+  <ul class="tl">
+    <li><span class="d">Jul – Aug 2023</span><div><h3>Summer in the Labs internship</h3><div class="org">Swiss Plasma Center, EPFL · Lausanne</div><p>Selected among the top candidates; developed a spectrometer for a cold-plasma reactor.</p></div></li>
+    <li><span class="d">Feb 2024 – Jan 2025</span><div><h3>High-school math and physics teacher</h3><div class="org">École Française de Valmont · Lausanne</div></div></li>
+    <li><span class="d">Sept 2021 – now</span><div><h3>Course assistant, mentor and private tutor</h3><div class="org">EPFL &amp; independent · Lausanne</div></div></li>
+    <li><span class="d">Aug 2018 – now</span><div><h3>Sailing instructor</h3><div class="org">Club Nautique de Pully</div><p>Summer sailing classes every year for groups of 5 to 20 children aged 6 to 13.</p></div></li>
+    <li><span class="d">Jul – Aug 2018</span><div><h3>Academic internship</h3><div class="org">Mathematics and theoretical physics, University of Nottingham · UK</div></div></li>
+  </ul>
+</div></section>
+
+<section class="band alt"><div class="wrap head">
+  <div>
+    <h2>Associations</h2>
+    <p class="intro">Volunteering and student life.</p>
+  </div>
+  <ul class="tl">
+    <li><span class="d">Sept 2020 – Sept 2024</span><div><h3>Association of EPFL Physics Students</h3><div class="org">EPFL</div><p>President (2023–2024) and treasurer (2020–2024).</p></div></li>
+    <li><span class="d">Sept 2023 – Sept 2024</span><div><h3>Sponsorship manager, Les Polysports</h3><div class="org">EPFL – UNIL</div><p>Sports competition between EPFL and UNIL students.</p></div></li>
+    <li><span class="d">Oct 2019</span><div><h3>Humanitarian and educational trip</h3><div class="org">Complexe Scolaire Sainte-Marcelline · Abomey-Calavi, Benin</div><p>With Marcellines Sans Frontières; led the scientific learning group.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="band" id="education"><div class="wrap head">
+  <div>
+    <h2>Education</h2>
+    <p class="intro">Both degrees at EPFL, Lausanne.</p>
+  </div>
+  <ul class="tl">
+    <li><span class="d">Sept 2023 – Jun 2025</span><div><h3>MSc in Physics</h3><div class="org">EPFL · GPA 5.42 / 6</div><p>Thesis on infrared interferometry on TCV; two semester projects on EKF parameter estimation for transport models with RAPTOR.</p></div></li>
+    <li><span class="d">Sept 2020 – Jun 2023</span><div><h3>BSc in Physics</h3><div class="org">EPFL · GPA 5.57 / 6</div></div></li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2 style="margin-bottom:clamp(22px,3vw,36px)">Skills</h2>
+  <div class="cols">
+    <div>
+      <h3>Technical</h3>
+      <div class="skills" id="tech"></div>
+      <h3 style="margin-top:28px">Languages</h3>
+      <div class="skills" id="lang"></div>
+    </div>
+    <div>
+      <blockquote>“Caminante, no hay camino, se hace camino al andar.”</blockquote>
+      <p class="cite">Antonio Machado</p>
+      <p>A motivated physicist who wants to deepen both practical and theoretical knowledge, in physics and beyond.</p>
+      <h3 style="margin-top:24px">Strengths</h3>
+      <ul class="tags"><li>Teamwork</li><li>Thinking outside the box</li><li>Hard-working</li><li>Quick learner</li><li>Organized</li><li>Leadership</li><li>Versatile</li></ul>
+      <h3 style="margin-top:24px">Outside the lab</h3>
+      <ul class="tags"><li>Rugby</li><li>Running</li><li>Sailing</li><li>Bass guitar</li><li>Cooking</li><li>Travel</li><li>History</li><li>Literature</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap row">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Open to PhD positions and collaborations in experimental plasma physics and fusion.</p>
+    <p class="addr">damianamur@icloud.com</p>
+  </div>
+  <div class="btns">
+    <a class="btn main" href="mailto:damianamur@icloud.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/damian-mur-sanchez/">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Damián Mur Sánchez · Lausanne, Switzerland</div></footer>
+
+<script>
+{
+const tech=[["Python (NumPy, SciPy, Pandas, Matplotlib, scikit-learn)",90],["LaTeX, C++, MATLAB",90],["Machine learning (TensorFlow, PyTorch)",80]];
+const lang=[["English",100],["French",100],["Spanish",100],["Italian",80],["German",40]];
+const lvl=v=>v>=100?"Fluent":v>=90?"Advanced":v>=80?"Proficient":v>=60?"Intermediate":"Basic";
+const row=([n,v])=>`<div class="sk"><span>${n}</span><span class="bar" title="${lvl(v)}" aria-label="${lvl(v)}"><i style="width:${v}%"></i></span></div>`;
+document.getElementById("tech").innerHTML=tech.map(row).join("");
+document.getElementById("lang").innerHTML=lang.map(row).join("");
+
+const s=document.getElementById("hero");
+const R0=300,Z0=250,a=130,k=1.35;
+const surf=(f,d)=>{let p="";for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;const x=R0+f*a*Math.cos(t+d*f*Math.sin(t));const y=Z0-f*k*a*Math.sin(t);p+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}return p+"Z"};
+let fl="";for(let i=1;i<=7;i++){fl+=`<path d="${surf(i/7,0.42)}" fill="none" stroke="var(--rose)" stroke-opacity="${(0.25+0.08*i).toFixed(2)}" stroke-width="${i===7?2.2:1}"/>`}
+let fr="";for(let i=0;i<14;i++){fr+=`<rect x="${i*16}" y="0" width="8" height="64" fill="var(--laser)" opacity=".8"/>`}
+s.innerHTML=`
+<defs>
+ <radialGradient id="core" cx="52%" cy="50%" r="60%"><stop offset="0" stop-color="var(--rose)" stop-opacity=".55"/><stop offset=".7" stop-color="var(--rose)" stop-opacity=".12"/><stop offset="1" stop-color="var(--rose)" stop-opacity="0"/></radialGradient>
+ <clipPath id="win"><rect x="470" y="404" width="112" height="64" rx="4"/></clipPath>
+</defs>
+<path d="M190 60 H410 Q470 60 470 120 V380 Q470 440 410 440 H190 Q130 440 130 380 V120 Q130 60 190 60Z" fill="var(--panel)" stroke="var(--steel)" stroke-width="10"/>
+<path d="${surf(1.06,0.42)}" fill="url(#core)"/>
+${fl}
+<g stroke="var(--laser)" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M38 300 H562"/>
+ <path d="M60 300 V24 H540 V300" stroke-dasharray="7 7" opacity=".9"/>
+ <path d="M562 300 V400"/>
+</g>
+<rect x="14" y="282" width="34" height="36" rx="5" fill="var(--steel)"/>
+<g fill="var(--bg)" stroke="var(--steel)" stroke-width="2.5">
+ <rect x="50" y="290" width="20" height="20" transform="rotate(45 60 300)"/>
+ <rect x="530" y="290" width="20" height="20" transform="rotate(45 540 300)"/>
+</g>
+<rect x="468" y="402" width="116" height="68" rx="6" fill="var(--steel)"/>
+<g clip-path="url(#win)"><rect x="470" y="404" width="112" height="64" fill="var(--bg)"/><g id="fringes" transform="translate(470 404)">${fr}</g></g>
+<style>#fringes{animation:drift 2.4s linear infinite}@keyframes drift{from{transform:translate(454px,404px)}to{transform:translate(470px,404px)}}</style>
+`;
+}
+</script>
+</body>
+</html>
